@@ -76,7 +76,7 @@ The default Ollama endpoint is `http://127.0.0.1:11434`.
 Clone the repository and move into its directory:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/kenya-gazette-extractor.git
+git clone https://github.com/4721T/kenya-gazette-extractor.git
 cd kenya-gazette-extractor
 ```
 
@@ -148,19 +148,7 @@ You can also use the installed command:
 gazette-extractor "data/gazette.pdf" --output "outputs/gazette_extracted.xlsx"
 ```
 
-## 5. Configuration
-
-Configuration is read from `.env` or the process environment.
-
-| Variable | Default | Description |
-|---|---|---|
-| `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | Ollama server URL |
-| `OLLAMA_MODEL` | `qwen3.5:4b` | Local model used for Insolvency Act extraction |
-| `OLLAMA_TEMPERATURE` | `0` | Model temperature |
-| `OLLAMA_NUM_CTX` | `8192` | Model context window setting |
-| `PDF_NUM_COLUMNS` | `3` | Default number of PDF text columns |
-
-## 6. How the LangGraph workflow works
+## 5. How the LangGraph workflow works
 
 1. `extract_pages` opens the PDF, extracts text in column order, identifies the issue date and selects pages containing the target Acts.
 2. `extract_companies` processes Companies Act pages using registration-number, notice-number and listing-reason patterns.
@@ -184,30 +172,3 @@ pytest -v
 - **Insolvency extraction:** LLM output should be checked against the notice. Consider adding source snippets/page references and a human-review status to each extracted record.
 - **Observability:** Add structured logging, per-node timing and extraction metrics.
 - **Persistence:** Add a database or checkpoint store if the workflow needs resumability, audit history or batch processing.
-
-## 9. Publishing to GitHub
-
-Before publishing:
-
-1. Add representative, non-confidential sample PDFs only if you have permission to redistribute them. Otherwise keep PDFs local in `data/`.
-2. Run the tests and validate output against several Gazette issues manually.
-3. Confirm `.env`, PDFs and generated Excel files are not staged.
-4. Replace the repository URL and author details with your own.
-
-```bash
-git init
-git add .
-git status
-git commit -m "Initial LangGraph Gazette extraction project"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/kenya-gazette-extractor.git
-git push -u origin main
-```
-
-## 10. Responsible use
-
-Gazette notices can contain personal and commercially sensitive information. Keep source documents and generated extracts in approved storage, avoid committing real customer or confidential data, and apply your organization's data-handling requirements. The local Ollama setup keeps model inference on the configured local server, but PDF files and generated workbooks still need appropriate access controls.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
