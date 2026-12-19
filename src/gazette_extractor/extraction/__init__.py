@@ -1,0 +1,1 @@
+"""Act-specific extraction logic."""

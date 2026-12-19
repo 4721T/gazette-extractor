@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.pytest_cache/
+.ruff_cache/
+
+# Generated files
+outputs/*
+!outputs/.gitkeep
+data/*
+!data/.gitkeep
+*.xlsx
+*.log
+.DS_Store
