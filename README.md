@@ -76,7 +76,7 @@ The default Ollama endpoint is `http://127.0.0.1:11434`.
 Clone the repository and move into its directory:
 
 ```bash
-git clone https://github.com/4721T/kenya-gazette-extractor.git
+git clone https://github.com/YOURUSERNAME/kenya-gazette-extractor.git
 cd kenya-gazette-extractor
 ```
 
